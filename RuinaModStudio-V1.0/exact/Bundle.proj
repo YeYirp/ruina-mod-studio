@@ -1,0 +1,23 @@
+<Project DefaultTargets="Bundle">
+  <PropertyGroup>
+    <Tasks>$(MSBuildToolsPath)/Sdks/Microsoft.NET.Sdk/tools/net10.0/Microsoft.NET.Build.Tasks.dll</Tasks>
+    <HostName>RuinaModStudio.exe</HostName>
+  </PropertyGroup>
+  <UsingTask TaskName="CreateAppHost" AssemblyFile="$(Tasks)" />
+  <UsingTask TaskName="GenerateBundle" AssemblyFile="$(Tasks)" />
+  <Import Project="$(InputList)" />
+  <Target Name="Bundle">
+    <CreateAppHost AppHostSourcePath="$(NativeHost)"
+                   AppHostDestinationPath="$(WorkDir)/$(HostName)"
+                   AppBinaryName="RuinaModStudio.dll"
+                   IntermediateAssembly="$(WorkDir)/RuinaModStudio.dll"
+                   WindowsGraphicalUserInterface="true"
+                   Retries="0" RetryDelayMilliseconds="0" />
+    <GenerateBundle FilesToBundle="@(Component)" AppHostName="$(HostName)"
+                    IncludeSymbols="false" EnableCompressionInSingleFile="true"
+                    IncludeNativeLibraries="false" IncludeAllContent="false"
+                    TargetFrameworkVersion="10.0" RuntimeIdentifier="win-x64"
+                    OutputDir="$(WorkDir)/bundle/" ShowDiagnosticOutput="false"
+                    EnableMacOSCodeSign="false" />
+  </Target>
+</Project>

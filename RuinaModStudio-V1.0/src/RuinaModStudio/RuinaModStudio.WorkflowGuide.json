@@ -1,0 +1,590 @@
+[
+  {
+    "Title": "新建完整接待示例",
+    "Page": "dashboard",
+    "Steps": "新建 Mod → 勾选「完整接待示例」→ 创建项目。",
+    "Output": "生成 StageModInfo.xml、书页、敌人、牌组、接待和本地化文件。",
+    "Limit": "示例接待编号为 71006。删除便携目录前，请将工程备份到目录外。",
+    "Member": "MainManager.ClickNewItem",
+    "Sample": "StageModInfo.xml#/NormalInvitation/InvitationFile/Stage/Path",
+    "Related": "tests/ExampleChecks.cs"
+  },
+  {
+    "Title": "项目语言与初始化",
+    "Page": "dashboard",
+    "Steps": "新建 Mod → 填写语言代码 → 创建项目。",
+    "Output": "按语言在 LocalizeManager 下建立文本目录。",
+    "Limit": "这是工程的默认语言。界面语言和游戏当前语言各自独立。",
+    "Member": "MainManager.DoneLanguageSelection",
+    "Related": "tests/ExampleChecks.cs"
+  },
+  {
+    "Title": "打开本地工程或 ZIP",
+    "Page": "dashboard",
+    "Steps": "打开项目 → 选择工程目录。已有压缩包可选「从 ZIP 导入」。",
+    "Output": "读取 StageModInfo.xml。导入 ZIP 会创建独立副本。",
+    "Limit": "只对可信来源的工程执行编译。导入后核对资源和脚本。",
+    "Member": "DataManager.LoadFromLocalFile",
+    "Sample": "StageModInfo.xml#/NormalInvitation/InvitationFile/CardInfo/Path",
+    "Related": "tests/ArchiveChecks.cs"
+  },
+  {
+    "Title": "保存修改与重新读取",
+    "Page": "cards",
+    "Steps": "选中书页 → 修改光芒消耗 → 保存修改 → 重新打开项目核对。",
+    "Output": "CardInfo.xml 的 Spec/@Cost 随书页保存，发布 ZIP 可重新导入。",
+    "Limit": "未保存的草稿不进入发布包。外部有更改时请先处理冲突。",
+    "Member": "DataManager.SaveToLocalFile",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/Spec/@Cost",
+    "Related": "tests/ExampleChecks.cs"
+  },
+  {
+    "Title": "项目资料与说明",
+    "Page": "dashboard",
+    "Steps": "打开项目 → 编辑资料 → 修改名称和说明 → 保存。",
+    "Output": "写入 StageModInfo.xml 的 Workshop 标题和说明。",
+    "Limit": "发布前单独核对预览图路径。编辑说明不会上传作品。",
+    "Member": "WorkshopItemPopupSetter._inputDescription",
+    "Sample": "StageModInfo.xml#/NormalInvitation/Workshop/Description",
+    "Related": "tests/EditChecks.cs"
+  },
+  {
+    "Title": "检查文件与引用",
+    "Page": "check",
+    "Steps": "执行项目检查 → 筛选错误 → 按需导出 Markdown 或 JSON。",
+    "Output": "生成本地诊断报告，项目数据保持不变。",
+    "Limit": "检查只覆盖已识别的字段。阻断错误会阻止发布。",
+    "Member": "DataManager.CheckFiles",
+    "Sample": "StageModInfo.xml#/NormalInvitation/InvitationFile/Stage/Path",
+    "Related": "tests/ValidationChecks.cs"
+  },
+  {
+    "Title": "查看删除影响",
+    "Page": "cards",
+    "Feature": "links",
+    "Steps": "选中共享书页 → 查看关联 → 核对牌组和掉落引用。",
+    "Output": "预览不写文件。确认删除前先处理关联记录。",
+    "Limit": "按来源区分同号条目，手写脚本中的引用仍需手动检查。",
+    "Member": "DataManager.OnDeleteCardInfo",
+    "Sample": "Data/Deck_Enemy.xml#/DeckXmlRoot/Deck/Card",
+    "Related": "tests/WorkflowChecks.cs"
+  },
+  {
+    "Title": "战斗书页参数",
+    "Page": "cards",
+    "Steps": "选中书页 → 设置光芒消耗、稀有度、章节与优先级 → 保存修改。",
+    "Output": "CardInfo.xml 保存 Spec/@Cost、Rarity、Chapter、Priority。",
+    "Limit": "改费用会影响所有使用这张书页的牌组。只改一处时先复制为新草稿。",
+    "Member": "CombatPageEditor._prioritySetter",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/Priority",
+    "Related": "tests/EditChecks.cs"
+  },
+  {
+    "Title": "战斗书页插图",
+    "Page": "cards",
+    "Steps": "选择插图 → 核对预览 → 保存修改。",
+    "Output": "CardInfo.xml 的 Artwork 指向项目图片。",
+    "Limit": "同名图片先核对内容。只想换一张书页时请使用新文件名。",
+    "Member": "CombatPageEditor._artworkSetter",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/Artwork",
+    "Related": "src/RuinaModStudio/Views/MainWindow.CardPreview.cs"
+  },
+  {
+    "Title": "专属与使用后消耗",
+    "Page": "cards",
+    "Steps": "选中书页 → 分别勾选「专属」「使用后消耗」→ 保存修改。",
+    "Output": "CardInfo.xml 的 Option 分别保存 OnlyPage、ExhaustOnUse。",
+    "Limit": "专属和稀有度「限定」是不同参数。样例未列出这两个选项。",
+    "Member": "CardOptionSetter._toggleExhaust",
+    "Related": "src/RuinaModStudio/Services/ModProjectService.Editing.cs"
+  },
+  {
+    "Title": "瞬发与射程",
+    "Page": "cards",
+    "Steps": "选中书页 → 设置近距、远距或瞬发 → 保存修改。",
+    "Output": "CardInfo.xml 的 Spec/@Range 保存 Near、Far 或 Instance（瞬发）。",
+    "Limit": "原有扩展值请先在副本核对，范围书页的战斗行为待实测。",
+    "Member": "CardRangeSetter._RANGE_INSTANT",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/Spec/@Range",
+    "Related": "tests/EditChecks.cs"
+  },
+  {
+    "Title": "使用时能力",
+    "Page": "cards",
+    "Feature": "presets",
+    "Steps": "从官方预设选择使用时效果 → 选择能力 → 保存修改。",
+    "Output": "CardInfo.xml 的 Card/Script 记录使用时能力。",
+    "Limit": "预设覆盖范围有限。骰子能力在可视化编辑骰子里单独选择。",
+    "Member": "CardAbilitySetter._presetViewer",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/Script",
+    "Related": "src/RuinaModStudio/Views/MainWindow.axaml"
+  },
+  {
+    "Title": "骰子数值及动作",
+    "Page": "cards",
+    "Steps": "可视化编辑骰子 → 修改最小值、最大值和动作 → 应用到草稿 → 保存修改。",
+    "Output": "CardInfo.xml 的 Behaviour 保存 Min、Dice 和 Motion。",
+    "Limit": "下限不能高于上限。应用到草稿后还要保存书页。",
+    "Member": "DiceTypeSetter._MOTION_S3",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/BehaviourList/Behaviour/@Motion",
+    "Related": "tests/GuiSmoke/DiceSmoke.cs"
+  },
+  {
+    "Title": "调整骰子顺序",
+    "Page": "cards",
+    "Steps": "可视化编辑骰子 → 选中一颗骰子 → 上移或下移 → 应用到草稿 → 保存修改。",
+    "Output": "BehaviourList 按编辑后的顺序保存到 CardInfo.xml。",
+    "Limit": "使用按钮调整。官方拖动方式的操作次数待核对。",
+    "Member": "DiceBehaviourDragger.OnEndDrag",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/BehaviourList/Behaviour",
+    "Related": "tests/GuiSmoke/DiceSmoke.cs"
+  },
+  {
+    "Title": "骰子效果预设",
+    "Page": "cards",
+    "Feature": "presets",
+    "Steps": "可视化编辑骰子 → 选择骰子效果预设 → 应用到草稿 → 保存修改。",
+    "Output": "写入 CardInfo.xml 的 Behaviour/@Script。",
+    "Limit": "请先选中具体骰子。效果脚本和动作脚本用途不同。",
+    "Member": "DiceAbilitySetter.SearchAbility",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/BehaviourList/Behaviour/@Script",
+    "Related": "src/RuinaModStudio/Views/DiceEditorWindow.axaml"
+  },
+  {
+    "Title": "骰子特效",
+    "Page": "cards",
+    "Steps": "可视化编辑骰子 → 选择骰子 → 填写特效 EffectRes → 应用到草稿 → 保存修改。",
+    "Output": "CardInfo.xml 保存 Behaviour/@EffectRes。",
+    "Limit": "可以填写资源名，尚无前后特效播放。",
+    "Member": "DiceEffectSetter._postEffectPreview",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/BehaviourList/Behaviour/@EffectRes",
+    "Related": "tests/GuiSmoke/DiceSmoke.cs"
+  },
+  {
+    "Title": "书页预览与定位",
+    "Page": "cards",
+    "Steps": "选中书页 → 点击预览中的名称、费用、插图或骰子。",
+    "Output": "定位到编辑项，预览本身不写文件。",
+    "Limit": "需打开偏好设置里的书页编辑器实时预览。游戏排版和动画待验证。",
+    "Member": "CombatPagePreview.OpenCardPreview",
+    "Sample": "Data/CardInfo.xml#/DiceCardXmlRoot/Card/Name",
+    "Related": "src/RuinaModStudio/Views/MainWindow.CardPreview.cs"
+  },
+  {
+    "Title": "被动效果查找",
+    "Page": "passives",
+    "Feature": "presets",
+    "Steps": "选中被动 → 从官方预设选择被动效果 → 保存修改。",
+    "Output": "PassiveList.xml 的 Script 保存被动行为。",
+    "Limit": "只改说明不会产生对应效果。全部官方预设仍待逐项核对。",
+    "Member": "PassiveEditor.OnClickPassiveSearchButton",
+    "Sample": "Data/PassiveList.xml#/PassiveXmlRoot/Passive/Script",
+    "Related": "src/RuinaModStudio/Views/MainWindow.axaml"
+  },
+  {
+    "Title": "被动消耗与稀有度",
+    "Page": "passives",
+    "Steps": "选中被动 → 调整消耗与稀有度 → 保存修改。",
+    "Output": "PassiveList.xml 更新 Cost 和 Rarity。",
+    "Limit": "需要另行选择被动效果，再将被动关联至角色。",
+    "Member": "PassiveEditor._costInput",
+    "Sample": "Data/PassiveList.xml#/PassiveXmlRoot/Passive/Cost",
+    "Related": "tests/EditChecks.cs"
+  },
+  {
+    "Title": "核心书页属性",
+    "Page": "keypages",
+    "Steps": "选择敌方或友方 → 修改体力、混乱、速度和光芒 → 保存修改。",
+    "Output": "EquipPage_Enemy.xml 或 EquipPage_Librarian.xml 的 EquipEffect 保存属性。",
+    "Limit": "核对速度上下限及初始光芒与最大值。",
+    "Member": "KeyPageEditor._inputLightStart",
+    "Sample": "Data/EquipPage_Enemy.xml#/BookXmlRoot/Book/EquipEffect/StartPlayPoint",
+    "Related": "tests/EditChecks.cs"
+  },
+  {
+    "Title": "六种抗性",
+    "Page": "keypages",
+    "Steps": "选中核心书页 → 逐项修改斩击、突刺、打击的体力和混乱抗性 → 保存修改。",
+    "Output": "EquipEffect 保存 SResist、PResist、HResist 和三项 B 抗性。",
+    "Limit": "两组抗性分别影响体力和混乱，请分别核对。",
+    "Member": "KeyPageEditor._dropdownBpResistHit",
+    "Sample": "Data/EquipPage_Librarian.xml#/BookXmlRoot/Book/EquipEffect/HBResist",
+    "Related": "tests/EditChecks.cs"
+  },
+  {
+    "Title": "核心书页外观",
+    "Page": "keypages",
+    "Feature": "appearance",
+    "Steps": "浏览原版与项目外观 → 选中外观 → 保存修改。",
+    "Output": "核心书页的 CharacterSkin 保存外观标识。",
+    "Limit": "原版条目需要已有索引，可能没有预览图。",
+    "Member": "KeyPageCharacterSkinPopupSetter._toggleViewCustomSkin",
+    "Sample": "Data/EquipPage_Enemy.xml#/BookXmlRoot/Book/CharacterSkin",
+    "Related": "src/RuinaModStudio/Views/MainWindow.Appearance.cs"
+  },
+  {
+    "Title": "随机脸部",
+    "Page": "keypages",
+    "Feature": "appearance",
+    "Steps": "选中核心书页 → 在外观中切换随机脸部 → 保存修改。",
+    "Output": "RandomFace 保存明确设置的开关。",
+    "Limit": "横线表示保留原值，可避免改变未设置该字段的旧工程。",
+    "Member": "KeyPageEditor._randomFaceToggle",
+    "Sample": "Data/EquipPage_Enemy.xml#/BookXmlRoot/Book/RandomFace",
+    "Related": "tests/LocalCorpusChecks.cs"
+  },
+  {
+    "Title": "被动顺序",
+    "Page": "keypages",
+    "Feature": "sortPassives",
+    "Steps": "选中角色 → 调整顺序 / 移除 → 上移或下移 → 保存修改。",
+    "Output": "EquipEffect 下的 Passive 按当前顺序保存。",
+    "Limit": "请保留外部被动的 Pid 来源。暂用按钮排序。",
+    "Member": "KeyPagePassiveSetter._moveUpButton",
+    "Sample": "Data/EquipPage_Enemy.xml#/BookXmlRoot/Book/EquipEffect/Passive/@Pid",
+    "Related": "src/RuinaModStudio/Views/MainWindow.Appearance.cs"
+  },
+  {
+    "Title": "角色动作音效",
+    "Page": "keypages",
+    "Feature": "sounds",
+    "Steps": "选中核心书页 → 动作音效 → 分别设置胜负资源和来源 → 保存修改。",
+    "Output": "核心书页的 SoundInfo 记录动作及音效。",
+    "Limit": "官方样例未覆盖此项。已用工坊副本核对文件，实际发声待验证。",
+    "Member": "KeyPageSoundSetter.PlayMotionSound",
+    "Related": "tests/LocalCorpusChecks.cs"
+  },
+  {
+    "Title": "敌方牌组",
+    "Page": "receptions",
+    "Table": "Deck",
+    "Steps": "按名称选择敌方核心书页 → 添加战斗书页 → 保存修改。",
+    "Output": "Deck_Enemy.xml 的 Deck 下按顺序写入 Card。",
+    "Limit": "核心书页与牌组同编号。引用原版时保留 @origin。",
+    "Member": "KeyPageEnemyDeckSetter._equipList",
+    "Sample": "Data/Deck_Enemy.xml#/DeckXmlRoot/Deck/Card",
+    "Related": "tests/InvitationChecks.cs"
+  },
+  {
+    "Title": "战斗台词",
+    "Page": "receptions",
+    "Table": "Dialog",
+    "Steps": "按角色选择 → 添加触发时机和台词 → 保存修改。",
+    "Output": "Combat_Dialog.xml 按角色、事件和台词编号保存。",
+    "Limit": "同一事件可以有多句，核对同一角色下的编号。",
+    "Member": "KeyPageDialogSetter.OnClickAddDialog",
+    "Sample": "Data/Combat_Dialog.xml#/BattleDialogRoot/Character/Type/BattleDialog",
+    "Related": "tests/InvitationChecks.cs"
+  },
+  {
+    "Title": "书页故事",
+    "Page": "receptions",
+    "Table": "BookDesc",
+    "Steps": "选择书页编号 → 填写故事段落 → 保存修改。",
+    "Output": "BookStory.xml 的 BookDesc 保存 BookID 和 TextList。",
+    "Limit": "核对目标书页的编号和所属阵营。",
+    "Member": "KeyPageStorySetter._inputField",
+    "Sample": "Data/BookStory.xml#/BookDescRoot/bookDescList/BookDesc/@BookID",
+    "Related": "tests/InvitationChecks.cs"
+  },
+  {
+    "Title": "敌人身高",
+    "Page": "receptions",
+    "Table": "EnemyUnit",
+    "Steps": "选择敌人 → 设置身高下限和身高上限 → 保存修改。",
+    "Output": "EnemyUnitInfo.xml 保存 MinHeight 和 MaxHeight。",
+    "Limit": "下限不应超过上限。官方滑块的精确范围待确认。",
+    "Member": "EnemyUnitEditor._sliderMinHeight",
+    "Sample": "Data/EnemyUnitInfo.xml#/EnemyUnitClassRoot/Enemy/MaxHeight",
+    "Related": "src/RuinaModStudio/Views/MainWindow.InvitationForms.cs"
+  },
+  {
+    "Title": "敌人使用的核心书页",
+    "Page": "receptions",
+    "Table": "EnemyUnit",
+    "Steps": "选择敌人 → 选择敌方核心书页 → 保存修改。",
+    "Output": "EnemyUnitInfo.xml 的 BookId 关联核心书页。",
+    "Limit": "确认核心书页有对应的敌方牌组。",
+    "Member": "EnemyUnitEditor._enemyKeyPageFilter",
+    "Sample": "Data/EnemyUnitInfo.xml#/EnemyUnitClassRoot/Enemy/BookId",
+    "Related": "tests/InvitationChecks.cs"
+  },
+  {
+    "Title": "敌人掉落",
+    "Page": "receptions",
+    "Table": "EnemyUnit",
+    "Steps": "设置掉落等级 → 选择掉落书籍并填写概率 → 保存修改。",
+    "Output": "EnemyUnitInfo.xml 的 DropTable 保存 DropItem 和 Prob。",
+    "Limit": "概率的实际计算与游戏内奖励待核对。",
+    "Member": "EnemyUnitEditor._dropBookFilter",
+    "Sample": "Data/EnemyUnitInfo.xml#/EnemyUnitClassRoot/Enemy/DropTable/DropItem/@Prob",
+    "Related": "tests/InvitationChecks.cs"
+  },
+  {
+    "Title": "书籍与书页奖励",
+    "Page": "receptions",
+    "Table": "CardDropTable",
+    "Steps": "选择掉落书籍 → 添加战斗书页 → 保存修改。",
+    "Output": "CardDropTable.xml 保存与掉落书籍同编号的 DropTable。",
+    "Limit": "掉落书籍中的直接奖励也需要核对，避免只改其中一张表。",
+    "Member": "DropBookEditor._combatPageRewardsSetter",
+    "Sample": "Data/CardDropTable.xml#/CardDropTableXmlRoot/DropTable/Card",
+    "Related": "tests/WorkflowChecks.cs"
+  },
+  {
+    "Title": "核心书页奖励",
+    "Page": "receptions",
+    "Table": "DropBook",
+    "Steps": "添加奖励 → 将类型设为核心书页 → 选择奖励 → 保存修改。",
+    "Output": "Dropbook.xml 的 DropItem 记录奖励类型和编号。",
+    "Limit": "确认引用友方核心书页，权重和最终掉落仍待实测。",
+    "Member": "KeyPageRewardsSetter.EditKeyPageRewards",
+    "Sample": "Data/Dropbook.xml#/BookUseXmlRoot/BookUse/DropItem/@Type",
+    "Related": "tests/InvitationChecks.cs"
+  },
+  {
+    "Title": "接待楼层和章节",
+    "Page": "receptions",
+    "Table": "Stage",
+    "Steps": "选择接待 → 设置章节和可用楼层 → 保存修改。",
+    "Output": "StageInfo.xml 的 Stage 保存 Chapter 与 FloorNum。",
+    "Limit": "楼层数与每波可用司书人数分别设置。",
+    "Member": "StageInfoEditor._dropdownFloorNum",
+    "Sample": "Data/StageInfo.xml#/StageXmlRoot/Stage/FloorNum",
+    "Related": "tests/InvitationChecks.cs"
+  },
+  {
+    "Title": "邀请条件",
+    "Page": "receptions",
+    "Table": "Stage",
+    "Steps": "选择邀请方式 → 填写书籍价值与数量或选择指定书籍 → 保存修改。",
+    "Output": "StageInfo.xml 的 Invitation 保存 Combine 和对应条件。",
+    "Limit": "价值方式的所需数量为 1 至 3。特殊邀请请另行实测。",
+    "Member": "InvitationBookSetter._recipeToggleHandler",
+    "Sample": "Data/StageInfo.xml#/StageXmlRoot/Stage/Invitation/@Combine",
+    "Related": "src/RuinaModStudio/Views/MainWindow.InvitationForms.cs"
+  },
+  {
+    "Title": "波次与阵型",
+    "Page": "receptions",
+    "Table": "Stage",
+    "Steps": "添加波次 → 逐波设置阵型和敌人 → 保存修改。",
+    "Output": "StageInfo.xml 为每个 Wave 保存 Formation、FormationType 和 Unit。",
+    "Limit": "先核对每波的人数与管理脚本，再删除不需要的波次。",
+    "Member": "StageInfoEditor.ChangeWaveCount",
+    "Sample": "Data/StageInfo.xml#/StageXmlRoot/Stage/Wave/Formation",
+    "Related": "tests/GuiSmoke/InvitationSmoke.cs"
+  },
+  {
+    "Title": "可用司书与敌人数",
+    "Page": "receptions",
+    "Table": "Stage",
+    "Steps": "选中波次 → 填写可用司书 → 添加敌人 → 保存修改。",
+    "Output": "StageInfo.xml 的 Wave 保存 AvailableUnit 和每个 Unit。",
+    "Limit": "同一敌人的重复位置请逐个核对。",
+    "Member": "WaveInfoSetter._dropdownAvailableUnit",
+    "Sample": "Data/StageInfo.xml#/StageXmlRoot/Stage/Wave/AvailableUnit",
+    "Related": "tests/GuiSmoke/InvitationSmoke.cs"
+  },
+  {
+    "Title": "战前战后剧情",
+    "Page": "receptions",
+    "Table": "Stage",
+    "Steps": "添加剧情 → 选择战前或战后 → 填写剧情引用 → 保存修改。",
+    "Output": "StageInfo.xml 的 Story 记录 Condition 和剧情引用。",
+    "Limit": "请同时核对 StoryText、StoryEffect 两份同名文件。",
+    "Member": "StageInfoEditor._startStoryButton",
+    "Sample": "Data/StageInfo.xml#/StageXmlRoot/Stage/Story/@Condition",
+    "Related": "src/RuinaModStudio/Services/ModProjectService.Validation.cs"
+  },
+  {
+    "Title": "对白编辑",
+    "Page": "story",
+    "Steps": "打开或新建剧情 → 加一句 → 编辑说话人和内容 → 保存剧情。",
+    "Output": "StoryText 目录下的剧情文件保存 Dialog、Teller 和 Content。",
+    "Limit": "演出用同一对白编号配对，修改前先确认对应关系。",
+    "Member": "StoryEditorBottomPanel.dlgTellerInput",
+    "Sample": "Data/StoryText/Story1.xml#/ScenarioRoot/Group/Episode/Place/Dialog/Teller",
+    "Related": "tests/StoryChecks.cs"
+  },
+  {
+    "Title": "对白移动",
+    "Page": "story",
+    "Steps": "选中对白 → 上移或下移 → 保存剧情。",
+    "Output": "StoryText 与 StoryEffect 的对应条目一起重排。",
+    "Limit": "跨场景重复编号时会限制演出改写。",
+    "Member": "StoryEditor.MoveDiag",
+    "Sample": "Data/StoryText/Story1.xml#/ScenarioRoot/Group/Episode/Place/Dialog/@ID",
+    "Related": "tests/StoryChecks.cs"
+  },
+  {
+    "Title": "角色演出",
+    "Page": "story",
+    "Feature": "scenes",
+    "Steps": "选中对白 → 编辑角色与演出 → 调整位置、表情和动作 → 保存剧情。",
+    "Output": "StoryEffect 中的 Character 保存 Pos、Face 和动作参数。",
+    "Limit": "编辑器内的回放不能确认实际姿势与时序。",
+    "Member": "StoryEditorRightPanel.OnCharAppear",
+    "Sample": "Data/StoryEffect/Story1.xml#/SceneEffect/Dialogue/CharacterList/Character/@Pos",
+    "Related": "tests/StoryChecks.cs"
+  },
+  {
+    "Title": "背景及滤镜",
+    "Page": "story",
+    "Steps": "选择对白 → 填写背景和滤镜 → 保存剧情。",
+    "Output": "StoryEffect 保存 Bg 和 Filter 的 Src。",
+    "Limit": "请核对资源名，实际滤镜画面待游戏验证。",
+    "Member": "StoryEditorRightPanel.dropdownCamFilter",
+    "Sample": "Data/StoryEffect/Story1.xml#/SceneEffect/Dialogue/Filter/@Src",
+    "Related": "tests/StoryChecks.cs"
+  },
+  {
+    "Title": "剧情配乐",
+    "Page": "story",
+    "Steps": "选择对白 → 填写配乐（BGM）→ 保存剧情。",
+    "Output": "StoryEffect 中 Bgm 的 Src 记录音乐资源。",
+    "Limit": "淡入淡出与实际混音未验证。",
+    "Member": "StoryEditorRightPanel.toggleBgFadeOut",
+    "Sample": "Data/StoryEffect/Story1.xml#/SceneEffect/Dialogue/Bgm/@Src",
+    "Related": "tests/StoryChecks.cs"
+  },
+  {
+    "Title": "剧情回放",
+    "Page": "story",
+    "Feature": "replay",
+    "Steps": "打开剧情 → 选中起始对白 → 从本句回放。",
+    "Output": "按顺序显示对白和资源名，回放本身不写入工程。",
+    "Limit": "编辑器只预览文字和轨道信息。",
+    "Member": "StoryEditor.OnClickReplay",
+    "Sample": "Data/StoryEffect/Story1.xml#/SceneEffect/Dialogue/@ID",
+    "Related": "src/RuinaModStudio/Views/MainWindow.Story.cs"
+  },
+  {
+    "Title": "演出插画 CG",
+    "Page": "story",
+    "Feature": "scenes",
+    "Steps": "选择对白 → 编辑角色与演出 → 填写整份演出的 CG → 应用到草稿 → 保存剧情。",
+    "Output": "StoryEffect 文件的 CG/@Src 保存插画资源名。",
+    "Limit": "这一设置作用于整份演出。当前可填写资源名，尚无专用 CG 选择器。",
+    "Member": "StoryEditorRightPanel.dropdownCgImage",
+    "Sample": "Data/StoryEffect/Story2.xml#/SceneEffect/CG/@Src",
+    "Related": "src/RuinaModStudio/Views/MainWindow.Scenes.cs"
+  },
+  {
+    "Title": "角色外观素材",
+    "Page": "assets",
+    "Feature": "motion",
+    "Steps": "选择角色外观 → 外观动作 → 调整锚点与位置并保存。",
+    "Output": "CharacterSkin 目录中 ModInfo.Xml 的 Pivot 记录锚点。",
+    "Limit": "只循环已有动作贴图，游戏中的服装与头部组合待核对。",
+    "Member": "ResourcePanelManager._characterSkinResourceViewer",
+    "Sample": "Resource/CharacterSkin/Librarian/ModInfo.Xml#/ModInfo/ClothInfo/Default/Pivot/@pivot_x",
+    "Related": "src/RuinaModStudio/Views/MainWindow.Media.cs"
+  },
+  {
+    "Title": "日志分析",
+    "Page": "check",
+    "Feature": "logs",
+    "Steps": "日志分析 → 选择本地日志 → 筛选问题并按需导出报告。",
+    "Output": "手动读取日志，生成独立报告。",
+    "Limit": "日志关联只是排查线索，不会自动修改工程。",
+    "Member": "MainManager.OpenLog",
+    "Related": "tests/DeploymentChecks.cs"
+  },
+  {
+    "Title": "工坊上传目录与手动发布",
+    "Page": "publish",
+    "Steps": "执行项目检查 → 生成工坊上传目录 → 核对文件后由你手动发布。",
+    "Output": "本地目录包含 StageModInfo.xml 和发布文件，排除工程源码。",
+    "Limit": "本工具不登录 Steam，不执行在线上传。",
+    "Member": "MainManager.ClickUploadingItem",
+    "Sample": "StageModInfo.xml#/NormalInvitation/Workshop/Title",
+    "Related": "tests/PortableFeatureChecks.cs"
+  },
+  {
+    "Title": "可视化效果模拟",
+    "Page": "rules",
+    "Feature": "simulation",
+    "Steps": "选择触发时机和效果 → 设置测试条件 → 执行模拟。",
+    "Output": "在编辑器内查看模拟结果。",
+    "Limit": "模拟仅覆盖支持的条件和自身状态，未运行游戏。",
+    "Related": "tests/VisualRuleChecks.cs"
+  },
+  {
+    "Title": "手写 C# 效果",
+    "Page": "code",
+    "Steps": "选择模板或打开已有源码 → 编辑并保存 → 按需编译。",
+    "Output": "源码保留在工程中，成功编译后核对 DLL。",
+    "Limit": "标准版提供内置编译器。仅对可信源码执行编译。",
+    "Related": "tests/TemplateChecks.cs"
+  },
+  {
+    "Title": "原始 XML 工作台",
+    "Page": "xml",
+    "Steps": "选择文件 → 核对原始内容 → 编辑后保存。",
+    "Output": "保存选中的 XML 文件。",
+    "Limit": "切换前先保存表单，遇到冲突请保留草稿。",
+    "Related": "tests/GuiSmoke/WorkspaceSmoke.cs"
+  },
+  {
+    "Title": "裁剪图片",
+    "Page": "assets",
+    "Feature": "images",
+    "Steps": "选择图片 → 处理图片 → 调整裁剪范围 → 另存。",
+    "Output": "输出 PNG 或 JPEG。",
+    "Limit": "使用新文件名，再核对书页的插图引用。",
+    "Related": "tests/MediaChecks.cs"
+  },
+  {
+    "Title": "音频裁剪",
+    "Page": "assets",
+    "Feature": "audio",
+    "Steps": "选择音频 → 编辑 WAV → 调整范围和音量 → 另存。",
+    "Output": "输出 PCM WAV。",
+    "Limit": "当前支持 16 位 PCM，实际声卡播放待验证。",
+    "Related": "tests/MediaChecks.cs"
+  },
+  {
+    "Title": "跨工程复制",
+    "Page": "dashboard",
+    "Feature": "transfer",
+    "Steps": "从其他工程复制记录 → 勾选依赖 → 预览编号冲突 → 确认复制。",
+    "Output": "将选中的记录与默认语言文本写入当前工程，可整批撤销。",
+    "Limit": "不复制外部素材、剧情文件和 DLL。",
+    "Related": "tests/WorkflowChecks.cs"
+  },
+  {
+    "Title": "项目快照与恢复",
+    "Page": "dashboard",
+    "Feature": "manualSnapshots",
+    "Steps": "工程快照与恢复 → 比对差异 → 选择单文件或独立副本恢复。",
+    "Output": "单文件恢复写入工程，恢复副本生成独立目录。",
+    "Limit": "删除便携目录前，请先将要保留的工程和快照备份到目录外。",
+    "Related": "tests/WorkflowChecks.cs"
+  },
+  {
+    "Title": "发布 ZIP 与源码备份",
+    "Page": "publish",
+    "Steps": "打包 Mod ZIP 用于分发。要保留工程源码，请选创建项目备份。",
+    "Output": "生成独立 ZIP 文件。",
+    "Limit": "发布包会排除源码和构建缓存。两种包请分开保存。",
+    "Related": "tests/ArchiveChecks.cs"
+  },
+  {
+    "Title": "本地部署与撤回",
+    "Page": "publish",
+    "Feature": "deploy",
+    "Steps": "预览本地部署 → 核对独立副本和差异 → 自行确认部署。",
+    "Output": "在用户指定的 Mods 目录管理 RMS_ 前缀副本。",
+    "Limit": "删除工具前请先撤回不需要的副本。撤回记录保存在 RuinaData。",
+    "Related": "tests/DeploymentChecks.cs"
+  },
+  {
+    "Title": "切换可视化与专业模式",
+    "Page": "settings",
+    "Steps": "打开功能管理中心 → 选择纯可视化或专业开发 → 应用。",
+    "Output": "改变工具入口与偏好设置，沿用同一份工程。",
+    "Limit": "先处理未保存的编辑内容，关闭功能不会移除已有工程字段。",
+    "Related": "tests/GuiSmoke/FeatureSmoke.cs"
+  }
+]

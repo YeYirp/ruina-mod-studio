@@ -1,0 +1,206 @@
+﻿Library of Ruina Mod Studio V1.0  |  Windows x64 便携版
+
+实机复核工具
+  • 剧情页选择一句对白，点“构图预览”。用左右方向键或拖动进度查看左右站位、变暗的听众、退场和背景切换。可切换 16:10、16:9 和 4:3，或隐藏遮挡参考。预览按当前剧情草稿估算，无法模拟游戏转场时长、音频或自定义脚本。
+  • 接待编辑中的战斗台词改为选择敌方核心书页。游戏按核心书页 ID 读取。想保留同一配装但每人说不同的台词，可分别复制敌方核心、同编号牌组和台词组，再在敌人表分配核心。别把复制出来的敌方核心放进掉落表。
+  • 项目检查会提示同一波中多位来宾只有相同的一句开场、胜利或同伴阵亡台词。它检查本包已保存的单核心来宾和 Combat_Dialog.xml，局部翻译覆盖、多个候选句和自定义脚本仍需核对。提示不会阻止发布。
+  • 在功能管理中心搜索“剧情构图预览”“同波台词检查”，可分别启用、隐藏或关闭。旧配置可能需要手动启用新增项。命令行 --validate 始终检查同波台词。
+
+
+本次新增
+  • 已有配置请先在功能管理中心搜索并启用需要的工具。关闭入口不会删除工程中的内容。
+  • 剧情页可用多轨时间轴和剧本指令。镜头、分层动作等编辑器预览需单独核对游戏支持范围。
+  • 资源管理可按用途保存图片方案。WAV 可单独编辑或批量另存，支持采样率、声道及编码转换。
+  • 素材管理可收藏、标记和共享文件。改名或替换前请查看预览，手写脚本、外部 MOD 和自定义字段需自行核对。
+  • 分类导出可生成运行目录、素材包及相对旧 ZIP 的增量包。工坊目录生成后由你手动上传。
+  • 本地部署仅更新由本软件管理的副本。日志追踪由你手动开启，关闭窗口会停止。
+  • 在偏好设置中导出示例编辑器插件。仅授权信任的本地 .rms-plugin 文件，编辑器插件与游戏 DLL 分开管理。
+    授权绑定文件内容，安全模式跳过加载。语言扩展覆盖导航文字。编辑器默认使用简体中文。
+
+启动
+  1. 将整个 ZIP 解压到普通用户可写的文件夹。
+  2. 请保留同目录的四个 DLL 文件，双击 RuinaModStudio.exe。日常编辑不需要另装 .NET。
+  3. 首次打开旧项目，建议先在“项目检查”中点“创建项目备份”，存放在项目目录外。
+
+效果、设置和本机管理
+  • 可视化效果支持中文句式、积木、节点画布和自定义状态。规则模板 .rms-rule 可一并保存引用的状态，其他资源另行复制。
+  • 单步模拟不会运行手写代码，战斗表现仍需游戏内核对。请只编译自己信任的代码。删除最后的规则后需重新编译才能更新旧 DLL。
+  • C# 工坊可以识别完整内置模板、预览差异、保存快照和定位堆栈。标准版还可分析 Code 中已保存的符号、检查引用并预览改名。
+  • 偏好设置可按工程保存。已有安装默认保留原开关，在功能管理中心筛选新增，按需启用。选择纯可视化可隐藏代码功能。
+  • 偏好设置的本机管理页可导出、安装、校验离线参数速查组件。安装后需手动启用。手动快照、工程和原素材不自动清理。
+
+工作区与安全
+  • 底栏“属性”在表单旁编辑常用字段。“布局与快捷键”可切换八套布局、另存布局、恢复默认或改主窗口按键。
+  • Ctrl + K 搜索中文、英文、拼音、首字母、ID、效果和工程文件。按来源过滤，收藏常用条目。查原版和外部 MOD 前先在数据浏览器读取。
+  • 数据浏览器可手动保存最近一个来源的离线索引。清单保留文本，不包含媒体文件。不要将缓存随作品发布。
+  • 新装默认把工程放在 RuinaData/Projects，已有 Workspace 目录的版本继续沿用旧路径。总览可迁移工程，原件会保留。
+  • 关闭程序前先保存草稿。自动文件历史默认 128 MiB，限额不包含手动备份。删除程序前把作品及重要备份迁到目录外。
+  • 首次从旧清单版本升级，请另行解压新版，关闭软件后复制旧 RuinaData。此后可在设置中用可信 ZIP 和 SHA-256 离线更新并回退。
+  • 工具箱支持批量编辑表和预览。跨工程复制可选 Resource 里的图像和音频，同名且内容不同会停止，确认写入后可与记录一起撤销。
+
+制作流程对照
+  • 在总览的“常用操作”或 F1 帮助中打开“制作流程对照”。可按任务、文件名或参数搜索，多个关键词用空格分隔。
+  • 选中任务后按回车可进入工作区。若接待子表有未保存草稿，会先返回原表保留草稿。
+  • 只列出当前可见的工具。旧版配置可在“偏好设置 → 打开功能管理中心”中启用新增入口，也可以单独关闭。
+  • 官方对照依据本机程序集成员和样例字段。游戏内表现和官方界面步骤仍待实测。
+
+接待编辑
+  1. 初次体验可在“新建 Mod”里勾选“完整接待示例”。创建后进入左侧“接待编辑”。
+  2. 修改“末班车的来信”的楼层、邀请方式或敌人。可给不同波次单独配置阵型、司书人数与管理脚本。
+  3. 切换到“敌人”查看核心书页和掉落。进入“敌方牌组”选书页并复制，添加多张同名书页。
+  4. 在“掉落书籍”中添加司书核心书页或战斗书页，在“书页掉落”中维护同编号的掉落表。
+  5. 在“战斗台词”中添加触发时机和台词。在“书页故事”中编辑 BookStory.xml 的段落。
+  6. 每次切换类别前请按 Ctrl + S。Ctrl + Alt + Z 撤销整个保存操作，Ctrl + Alt + Y 重做。
+  7. 本地引用的来源留空，原版引用填写 @origin。项目检查会提示未找到的本地编号。
+  8. 老版本接待在保存时转换为小写 id 和正文式 Unit、Book。名称采用项目清单中默认语言的路径。
+  9. 书页故事只编辑原始故事，单独提供的本地化译文可能会覆盖原始文本。
+  10. 新建示例用于学习编辑与检查。接待页的战前、战后剧情为文件引用，演出可在剧情编排中编辑。
+      需要自行测试游戏内表现。便携包不含游戏资源、Steam 上传功能或用户工程。
+
+制作一个 Mod
+  • 在总览点击“新建 Mod 项目”，选择父目录，填写标题、ID 和默认语言。
+    建议第一次使用时勾选“加入示例数据”，就能直接练习修改战斗书页、核心书页和关联被动。
+    这是一份练习工程，未内置游戏资源或被动脚本。默认不勾选时，创建空白项目。
+  • “打开项目”需要选择包含 StageModInfo.xml 的目录。
+  • “从 ZIP 导入”需要一个空目录。压缩包应只含一个项目，可以有外层文件夹。
+  • 在“编辑资料”中可以更改标题、ID、标签、简介和默认语言。切换语言不会复制已有翻译。
+  • 通过侧栏编辑战斗书页、核心书页和被动。左侧选中已有项目后可复制成新草稿。
+  • 在战斗书页中点击“可视化编辑骰子”，用预设新增骰子，也可调整顺序、复制或删除。
+    点击应用后先检查草稿，再按 Ctrl+S 保存书页。对带自定义 XML 属性的骰子，推荐用可视化界面调序。
+    文本模式每行一颗骰子，前五列依次为最小值、最大值、类型、细节、动作。
+    示例  2|6|Atk|Slash|J||||
+  • 状态栏列出未保存的草稿。若其他编辑器修改了同一条目，程序会阻止覆盖。
+    建议先将草稿保存为个人模板，使用“筛选列表”重新读取磁盘内容后再合并修改。
+  • C# 预览不会改变表单。点击“填入当前表单”可将被动或书页类名写进对应草稿。
+  • 将插图导入 Resource/CombatPageArtwork，选中图片后可把文件名填入战斗书页。
+  • XML 工作台同时列出 XML 和本地化 TXT。Ctrl+F 查找正文，Ctrl+S 保存当前编辑器。
+    编辑器发现磁盘内容已更改会拒绝覆盖。请先复制要保留的修改，再点击“重新读取”。
+  • 检查报告包含本机路径，请将 JSON 或 Markdown 报告保存在 Mod 目录之外。
+  • “执行项目检查”扫描磁盘文件。双击有文件位置的结果可以查看对应行。
+    错误会阻止发布，警告可继续打包。新建项目未提供 preview.jpg 时有一条预览图警告。
+
+搜索与撤销
+  • Ctrl+Shift+F 搜索项目中已保存的 XML、本地化 TXT 和 C# 文件。按回车或双击可跳到结果。
+    每行显示第一个匹配，最多返回 500 行。可切换文件类型或启用区分大小写进一步筛选。
+  • Ctrl+Alt+Z 撤销一次项目写入，Ctrl+Alt+Y 重做。文本框里的 Ctrl+Z 仍用于修改文字。
+    表单联动更新的多个文件会一起恢复。若有草稿，先保存或放弃；若文件被外部修改，程序会阻止覆盖。
+    工程共用 40 步、32 MiB 的撤销空间。切换工程标签保留历史，关闭标签、重开当前工程或关闭窗口清除对应记录。
+    手动导入的资源、编译输出、项目外文件和个人设置不在撤销范围内。
+
+翻译表
+  • 先保存书页、被动和 XML，点击“翻译表”，导出到项目以外的 UTF-8 CSV 文件。
+    源语言为项目默认语言。目标语言必须不同。支持战斗书页名称、核心书页名称、被动名称及描述。
+  • 用文本方式打开表格，保留 ID、校验码、前导单引号等原始格式。只填写最后一列“新译文”。
+    空白、未变化的译文会跳过。可删掉不想处理的数据行，须保留表头。文件上限为 32 MiB。
+  • 选择“打开 CSV 并预览”，检查新旧译文和目标文件。替换已有译文前须显式勾选确认。
+    预览筛选不改变写入范围。若原文或已有译文冲突，请重新导出并合并。
+    导入不切换项目默认语言。可用 XML 工作台或项目搜索核对目标语言内容。
+
+备份与发布
+  • 在功能管理中心分别开关运行 ZIP、工坊上传目录、完整工程备份及导出检查报告。
+    停用后旧任务仍会保留，需重新启用对应功能或手动移除相关步骤后才能运行。
+  • 两种 ZIP 都要放在项目之外，均包含已保存的数据和资源。请先保存草稿。
+  • 完整工程备份、源码包和手动快照会带上已存图片方案、动作序列和剧情预览镜头。
+    请用“从 ZIP 导入”恢复到空目录。制作参数保存在程序旁的 RuinaData，迁移会为新路径复制参数。
+    只复制工程目录并不能带走这些参数。删除软件前，请把完整备份保存到软件目录之外。
+  • 备份保留 Code 工程，发布不包含制作参数、根目录 Code、工程文件或调试符号。
+    发布前确认需要的插件 DLL 已编译到 Assemblies。备份与发布均略过缓存、链接和 .bak 等文件。
+  • “自动备份”在首次改写时于 RuinaData/Backups/工程标识 下保留同名 .bak，后续编辑不会覆盖这份副本。
+  • 若打包会遗漏清单所需文件，或超过导入允许的大小，程序会取消导出并保留原 ZIP。
+  • 从备份恢复时，先用“从 ZIP 导入”还原到一个新的空目录，检查后再使用。
+
+环境
+  • 目标系统为 Windows 10 22H2 或 Windows 11 x64。此包未进行代码签名。
+  • 使用 MSBuild 编译自定义插件工程需要 .NET SDK、游戏本地程序集和 NuGet 依赖。
+    只编译来源可信的项目。请在游戏中核对插件 API、Mod 加载器兼容性和实际效果。
+  • 设置、模板、草稿和日志存放在程序旁的 RuinaData。删除整个目录前请先将工程和备份复制到其他位置。
+  • 可在 PowerShell 执行 .\RuinaModStudio.exe --help | Out-String 查看命令行帮助。
+  • 发行清单中的 SHA256 对应 EXE。可用 Get-FileHash .\RuinaModStudio.exe -Algorithm SHA256 比对。
+
+  • 新用户默认新手模式。总览或偏好设置 → 功能管理中心可以切换纯可视化或完整方案。
+  • 生成工坊上传目录只做本地导出。请自行上传，非空目录不会被覆盖。
+
+Extract the complete folder and start RuinaModStudio.exe on Windows x64.
+No .NET SDK or runtime installation is required for the editor. The standard edition can compile C# scripts offline using local game references.
+
+新增工作区（V1.0）
+  • 工作区标签支持 Alt + 左右方向键、Ctrl + Tab 切换，关闭标签会保留表单草稿。
+  • 数据浏览器可读取原版或本地 MOD。自动查找失败时，选择包含 LibraryOfRuina_Data 的游戏根目录。
+  • 可视化效果中设置触发条件并模拟。保存规则后可填入书页或被动，记得另存表单并编译全部规则。
+    标准版内置编译器，精简版的可视化规则使用 Windows .NET Framework 4.x 编译器。两者均需本机游戏 Managed 目录。模拟不能代替游戏实测。
+  • 剧情编排按 ID 关联对白和演出，可追加剧本、编辑对话、背景和音乐。重复 ID 的演出保持只读。
+  • 读取原版数据后可查看匹配的接待阵型，点击两个敌人交换位置。站位仅为示意。
+  • 新功能可在总览或偏好设置的功能管理中心关闭。
+  • 战斗书页可点预览的名称、费用、插图、效果和骰子。外部插图立即复制到工程，保存表单后写入引用，同名另存。
+
+使用要点
+  • 按 F1 查看离线帮助，Ctrl+B 切换侧栏。偏好设置里可导出配置、查看空间统计、按功能组或单项开关。
+  • 标准版（standard）内置离线 C# 编译、游戏 API 查询和格式化，精简版（lite）不含上述三项。两版都可编辑和保存规则。
+    离线编译只处理 Code 中的 .cs 文件，不运行工程脚本。引用本机游戏和已有 0Harmony、BaseMod、可视化规则程序集。
+    使用代码检查或生成 DLL 前请确认所有外来文件来源可信。不要重复部署相同源码的离线和 MSBuild 输出。
+  • 通过“查看关联”核对共享书页、牌组、掉落与台词。战斗书页、被动可预览编号变更。手写代码和未知字段需自行核对。
+  • 可视化效果支持有序分支，模拟按固定随机序列展示体力、计数及阶段。状态动作默认对自身生效。
+  • 剧情支持 UTF-8 文本、CSV、XLSX 第一张常规工作表。列次为说话人、对白、称号、语音、背景、配乐、模型。请使用纯文本值。
+  • 资源管理支持图片加工、单声道或双声道 WAV 编辑、自定义角色 ModInfo.Xml 动作与锚点。图片和音频始终另存。
+  • 总览中的手动快照按工程分开保存，支持单文件恢复及还原完整副本。删除软件前请导出要保留的工程、模板和备份。
+  • 本地部署只由用户主动执行。选择已有的 Mods 目录，每个工程使用 RMS_ 前缀子目录。遇到不属于本工具或已在外部改动的目录会停止覆盖。
+    同一工程再次选择同一 Mods 目录可撤回部署。撤回前请保留 RuinaData/Deployments 的历史包和记录。
+    删除便携目录不会删除主动导出的文件或已部署的副本，需要撤回时请先在软件内完成。
+  • 本地任务手动运行，遇到错误即停止。日志分析只读取手动选择的文件，导出前请检查其中的本机路径。
+
+窗口与迁移
+  • Ctrl + E 切换项目树，可左右停靠或浮动。底栏的输出区保留最近 120 条状态。总览能在独立窗口编辑其他工程。
+  • “从其他工程复制记录”可勾选关联记录、确认编号映射和默认语言文本。原件只读，整批可撤销。可选附带插图、外观、动作音效和标准目录下的剧情及译文。脚本和 DLL 需另行处理。
+  • 从旧配置升级时，功能管理中心会把新增工具单列，供你选择。取消勾选会停用，选择“仅隐藏”可保留能力。
+    点依赖按钮可查看上级入口，选择仅本次或始终启用。任何方案都保留总览和设置。
+
+第三方资料
+  离线拼音检索使用 Unicode 17 Unihan 的汉字普通话读音，部分多音字仅匹配一个读音。
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+跨工作区操作
+  • 在剧情里打开默认语言的原文，选择“翻译表”，导出到工程外。只填写“译文”列，再指定目标语言导入。先预览，空白不覆盖。
+    新译文默认沿用原文的场景和未译对白。标准路径下译文可共用原文演出，调整演出请打开原文。
+  • 在素材管理里预览改名，核对图片方案、蒙版、动作关键帧及识别出的工程引用。可整批撤销。固定动作文件请用外观另存。
+  • 改号会同步本包明确引用该战斗书页的临时牌组和个人 E.G.O 节点。请重新编译全部规则，另行核对手写代码和其他包。
+  • 交付检查会提示本地找不到的自定义外观、外部动作音效和规则引用。游戏原版及外部框架的资源需要另行确认。
+Edition = standard

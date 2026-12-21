@@ -143,4 +143,12 @@
 
 更多操作见编辑器压缩包里的 `PORTABLE_README.txt`。需要核对下载文件时，可查看 [SHA-256 校验值](https://github.com/YeYirp/ruina-mod-studio/releases/download/V1.0/SHA256SUMS.txt)。
 
-本仓库发布编辑器便携包、美术技能文档和 Python 检查脚本，未包含编辑器完整源码。Ruina Mod Studio 是玩家制作的《废墟图书馆》（Library of Ruina）非官方工具，与 Project Moon 无隶属关系。
+## 源码与构建
+
+[浏览源码](RuinaModStudio-V1.0/) · [下载 V1.0 源码包](https://github.com/YeYirp/ruina-mod-studio/releases/download/V1.0/RuinaModStudio-V1.0-Source.zip) · [查看构建说明](RuinaModStudio-V1.0/README.md)
+
+想修改功能，请打开 [C# 解决方案](RuinaModStudio-V1.0/RuinaModStudio.sln)，用 `build.cmd` 编译。这个维护工程由开发记录和发布程序重建，编译结果与原版有差异。
+
+要逐字节复现 V1.0 的三个发布包，请运行 `build-exact.cmd`。它使用从发布程序还原的 [IL 汇编源码](RuinaModStudio-V1.0/exact/README.md)，不会编入对 C# 工程的修改。请下载上方的源码包，GitHub 自动生成的 Source code 附件对应发布时的旧标签。
+
+Ruina Mod Studio 是玩家制作的《废墟图书馆》（Library of Ruina）非官方工具，与 Project Moon 无隶属关系。

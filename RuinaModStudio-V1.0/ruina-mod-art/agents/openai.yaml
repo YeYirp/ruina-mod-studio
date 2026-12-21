@@ -1,0 +1,4 @@
+interface:
+  display_name: "废墟图书馆 MOD 美术"
+  short_description: "绘制与校验废墟图书馆原创来宾立绘、战斗动作、书页插图、剧情背景与实机演出构图"
+  default_prompt: "用 $ruina-mod-art 为我的《废墟图书馆》接待设计原创来宾，先画立绘和一张代表性书页，检查缩图和画风。"

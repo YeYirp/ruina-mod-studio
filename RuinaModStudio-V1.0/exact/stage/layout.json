@@ -1,0 +1,520 @@
+{
+  "size": 125440,
+  "assembly": "RuinaModStudio.StageReview.dll",
+  "md": 55804,
+  "mvid": "78bd6acf-2fc9-4c28-85f4-f5622f98359b",
+  "structures": [
+    [
+      "IMAGE_FILE_HEADER",
+      132,
+      "<HHIIIHH",
+      {
+        "Machine": 332,
+        "NumberOfSections": 3,
+        "TimeDateStamp": 2631358056,
+        "PointerToSymbolTable": 0,
+        "NumberOfSymbols": 0,
+        "SizeOfOptionalHeader": 224,
+        "Characteristics": 8226
+      }
+    ],
+    [
+      "IMAGE_OPTIONAL_HEADER",
+      152,
+      "<HBBIIIIIIIIIHHHHHHIIIIHHIIIIII",
+      {
+        "Magic": 267,
+        "MajorLinkerVersion": 48,
+        "MinorLinkerVersion": 0,
+        "SizeOfCode": 123392,
+        "SizeOfInitializedData": 1536,
+        "SizeOfUninitializedData": 0,
+        "AddressOfEntryPoint": 131158,
+        "BaseOfCode": 8192,
+        "BaseOfData": 139264,
+        "ImageBase": 268435456,
+        "SectionAlignment": 8192,
+        "FileAlignment": 512,
+        "MajorOperatingSystemVersion": 4,
+        "MinorOperatingSystemVersion": 0,
+        "MajorImageVersion": 0,
+        "MinorImageVersion": 0,
+        "MajorSubsystemVersion": 4,
+        "MinorSubsystemVersion": 0,
+        "Reserved1": 0,
+        "SizeOfImage": 155648,
+        "SizeOfHeaders": 512,
+        "CheckSum": 0,
+        "Subsystem": 3,
+        "DllCharacteristics": 34112,
+        "SizeOfStackReserve": 1048576,
+        "SizeOfStackCommit": 4096,
+        "SizeOfHeapReserve": 1048576,
+        "SizeOfHeapCommit": 4096,
+        "LoaderFlags": 0,
+        "NumberOfRvaAndSizes": 16
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_EXPORT",
+      248,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_IMPORT",
+      256,
+      "<II",
+      {
+        "VirtualAddress": 131076,
+        "Size": 79
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_RESOURCE",
+      264,
+      "<II",
+      {
+        "VirtualAddress": 139264,
+        "Size": 752
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_EXCEPTION",
+      272,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_SECURITY",
+      280,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_BASERELOC",
+      288,
+      "<II",
+      {
+        "VirtualAddress": 147456,
+        "Size": 12
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_DEBUG",
+      296,
+      "<II",
+      {
+        "VirtualAddress": 131048,
+        "Size": 28
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_COPYRIGHT",
+      304,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_GLOBALPTR",
+      312,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_TLS",
+      320,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_LOAD_CONFIG",
+      328,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_BOUND_IMPORT",
+      336,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_IAT",
+      344,
+      "<II",
+      {
+        "VirtualAddress": 8192,
+        "Size": 8
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT",
+      352,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR",
+      360,
+      "<II",
+      {
+        "VirtualAddress": 8200,
+        "Size": 72
+      }
+    ],
+    [
+      "IMAGE_DIRECTORY_ENTRY_RESERVED",
+      368,
+      "<II",
+      {
+        "VirtualAddress": 0,
+        "Size": 0
+      }
+    ],
+    [
+      "IMAGE_SECTION_HEADER",
+      376,
+      "<8sIIIIIIHHI",
+      {
+        "Name": ".text",
+        "Misc": 123032,
+        "VirtualAddress": 8192,
+        "SizeOfRawData": 123392,
+        "PointerToRawData": 512,
+        "PointerToRelocations": 0,
+        "PointerToLinenumbers": 0,
+        "NumberOfRelocations": 0,
+        "NumberOfLinenumbers": 0,
+        "Characteristics": 1610612768
+      }
+    ],
+    [
+      "IMAGE_SECTION_HEADER",
+      416,
+      "<8sIIIIIIHHI",
+      {
+        "Name": ".rsrc",
+        "Misc": 752,
+        "VirtualAddress": 139264,
+        "SizeOfRawData": 1024,
+        "PointerToRawData": 123904,
+        "PointerToRelocations": 0,
+        "PointerToLinenumbers": 0,
+        "NumberOfRelocations": 0,
+        "NumberOfLinenumbers": 0,
+        "Characteristics": 1073741888
+      }
+    ],
+    [
+      "IMAGE_SECTION_HEADER",
+      456,
+      "<8sIIIIIIHHI",
+      {
+        "Name": ".reloc",
+        "Misc": 12,
+        "VirtualAddress": 147456,
+        "SizeOfRawData": 512,
+        "PointerToRawData": 124928,
+        "PointerToRelocations": 0,
+        "PointerToLinenumbers": 0,
+        "NumberOfRelocations": 0,
+        "NumberOfLinenumbers": 0,
+        "Characteristics": 1107296320
+      }
+    ],
+    [
+      "IMAGE_NET_DIRECTORY",
+      520,
+      "<IHHIIIIIIIIIIIIIIII",
+      {
+        "cb": 72,
+        "MajorRuntimeVersion": 2,
+        "MinorRuntimeVersion": 5,
+        "MetaDataRva": 63484,
+        "MetaDataSize": 67564,
+        "Flags": 1,
+        "EntryPointTokenOrRva": 0,
+        "ResourcesRva": 0,
+        "ResourcesSize": 0,
+        "StrongNameSignatureRva": 0,
+        "StrongNameSignatureSize": 0,
+        "CodeManagerTableRva": 0,
+        "CodeManagerTableSize": 0,
+        "VTableFixupsRva": 0,
+        "VTableFixupsSize": 0,
+        "ExportAddressTableJumpsRva": 0,
+        "ExportAddressTableJumpsSize": 0,
+        "ManagedNativeHeaderRva": 0,
+        "ManagedNativeHeaderSize": 0
+      }
+    ]
+  ],
+  "tables": [
+    [
+      0,
+      "Module",
+      "<HHHHH"
+    ],
+    [
+      1,
+      "TypeRef",
+      "<HHH"
+    ],
+    [
+      2,
+      "TypeDef",
+      "<IHHHHH"
+    ],
+    [
+      4,
+      "Field",
+      "<HHH"
+    ],
+    [
+      6,
+      "MethodDef",
+      "<IHHHHH"
+    ],
+    [
+      8,
+      "Param",
+      "<HHH"
+    ],
+    [
+      9,
+      "InterfaceImpl",
+      "<HH"
+    ],
+    [
+      10,
+      "MemberRef",
+      "<HHH"
+    ],
+    [
+      11,
+      "Constant",
+      "<BBHH"
+    ],
+    [
+      12,
+      "CustomAttribute",
+      "<HHH"
+    ],
+    [
+      15,
+      "ClassLayout",
+      "<HIH"
+    ],
+    [
+      17,
+      "StandAloneSig",
+      "<H"
+    ],
+    [
+      21,
+      "PropertyMap",
+      "<HH"
+    ],
+    [
+      23,
+      "Property",
+      "<HHH"
+    ],
+    [
+      24,
+      "MethodSemantics",
+      "<HHH"
+    ],
+    [
+      25,
+      "MethodImpl",
+      "<HHH"
+    ],
+    [
+      26,
+      "ModuleRef",
+      "<H"
+    ],
+    [
+      27,
+      "TypeSpec",
+      "<H"
+    ],
+    [
+      28,
+      "ImplMap",
+      "<HHHH"
+    ],
+    [
+      29,
+      "FieldRva",
+      "<IH"
+    ],
+    [
+      32,
+      "Assembly",
+      "<IHHHHIHHH"
+    ],
+    [
+      35,
+      "AssemblyRef",
+      "<HHHHIHHHH"
+    ],
+    [
+      41,
+      "NestedClass",
+      "<HH"
+    ],
+    [
+      42,
+      "GenericParam",
+      "<HHHH"
+    ],
+    [
+      43,
+      "MethodSpec",
+      "<HH"
+    ]
+  ],
+  "resources": [],
+  "sections": {
+    ".rsrc": [
+      123904,
+      "windows.res"
+    ]
+  },
+  "dos": [
+    23117,
+    144,
+    3,
+    0,
+    4,
+    0,
+    65535,
+    0,
+    184,
+    0,
+    0,
+    0,
+    64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    128,
+    0
+  ],
+  "dosStub": "0e1fba0e00b409cd21b8014ccd21546869732070726f6772616d2063616e6e6f742062652072756e20696e20444f53206d6f64652e0d0d0a2400000000000000",
+  "reloc": [
+    124928,
+    [
+      131072,
+      12,
+      12376,
+      0
+    ]
+  ],
+  "debug": [
+    123368,
+    [
+      0,
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0
+    ]
+  ],
+  "import": [
+    123396,
+    [
+      131116,
+      0,
+      0,
+      131142,
+      8192,
+      0,
+      0,
+      0,
+      0,
+      0,
+      131128,
+      0,
+      0
+    ]
+  ],
+  "iat": 131128,
+  "thunk": [
+    123478,
+    268443648
+  ],
+  "staticFields": [
+    [
+      123488,
+      "89504e470d0a1a0a"
+    ],
+    [
+      123496,
+      "000000000000e03f000000000000e03f000000000000e03f75fe92f9ec25d83f000000000000e03f5182a3891cc7d13f"
+    ]
+  ],
+  "streams": {
+    "#~": 25848,
+    "#Strings": 14844,
+    "#US": 18044,
+    "#GUID": 16,
+    "#Blob": 8704
+  },
+  "tableHeader": [
+    0,
+    2,
+    0,
+    0,
+    1,
+    15432885116759,
+    24190111578624
+  ]
+}

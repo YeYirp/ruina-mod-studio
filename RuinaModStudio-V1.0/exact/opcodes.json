@@ -1,0 +1,906 @@
+{
+  "nop": [
+    0,
+    "InlineNone"
+  ],
+  "break": [
+    1,
+    "InlineNone"
+  ],
+  "ldarg.0": [
+    2,
+    "InlineNone"
+  ],
+  "ldarg.1": [
+    3,
+    "InlineNone"
+  ],
+  "ldarg.2": [
+    4,
+    "InlineNone"
+  ],
+  "ldarg.3": [
+    5,
+    "InlineNone"
+  ],
+  "ldloc.0": [
+    6,
+    "InlineNone"
+  ],
+  "ldloc.1": [
+    7,
+    "InlineNone"
+  ],
+  "ldloc.2": [
+    8,
+    "InlineNone"
+  ],
+  "ldloc.3": [
+    9,
+    "InlineNone"
+  ],
+  "stloc.0": [
+    10,
+    "InlineNone"
+  ],
+  "stloc.1": [
+    11,
+    "InlineNone"
+  ],
+  "stloc.2": [
+    12,
+    "InlineNone"
+  ],
+  "stloc.3": [
+    13,
+    "InlineNone"
+  ],
+  "ldarg.s": [
+    14,
+    "ShortInlineVar"
+  ],
+  "ldarga.s": [
+    15,
+    "ShortInlineVar"
+  ],
+  "starg.s": [
+    16,
+    "ShortInlineVar"
+  ],
+  "ldloc.s": [
+    17,
+    "ShortInlineVar"
+  ],
+  "ldloca.s": [
+    18,
+    "ShortInlineVar"
+  ],
+  "stloc.s": [
+    19,
+    "ShortInlineVar"
+  ],
+  "ldnull": [
+    20,
+    "InlineNone"
+  ],
+  "ldc.i4.m1": [
+    21,
+    "InlineNone"
+  ],
+  "ldc.i4.0": [
+    22,
+    "InlineNone"
+  ],
+  "ldc.i4.1": [
+    23,
+    "InlineNone"
+  ],
+  "ldc.i4.2": [
+    24,
+    "InlineNone"
+  ],
+  "ldc.i4.3": [
+    25,
+    "InlineNone"
+  ],
+  "ldc.i4.4": [
+    26,
+    "InlineNone"
+  ],
+  "ldc.i4.5": [
+    27,
+    "InlineNone"
+  ],
+  "ldc.i4.6": [
+    28,
+    "InlineNone"
+  ],
+  "ldc.i4.7": [
+    29,
+    "InlineNone"
+  ],
+  "ldc.i4.8": [
+    30,
+    "InlineNone"
+  ],
+  "ldc.i4.s": [
+    31,
+    "ShortInlineI"
+  ],
+  "ldc.i4": [
+    32,
+    "InlineI"
+  ],
+  "ldc.i8": [
+    33,
+    "InlineI8"
+  ],
+  "ldc.r4": [
+    34,
+    "ShortInlineR"
+  ],
+  "ldc.r8": [
+    35,
+    "InlineR"
+  ],
+  "dup": [
+    37,
+    "InlineNone"
+  ],
+  "pop": [
+    38,
+    "InlineNone"
+  ],
+  "jmp": [
+    39,
+    "InlineMethod"
+  ],
+  "call": [
+    40,
+    "InlineMethod"
+  ],
+  "calli": [
+    41,
+    "InlineSig"
+  ],
+  "ret": [
+    42,
+    "InlineNone"
+  ],
+  "br.s": [
+    43,
+    "ShortInlineBrTarget"
+  ],
+  "brfalse.s": [
+    44,
+    "ShortInlineBrTarget"
+  ],
+  "brtrue.s": [
+    45,
+    "ShortInlineBrTarget"
+  ],
+  "beq.s": [
+    46,
+    "ShortInlineBrTarget"
+  ],
+  "bge.s": [
+    47,
+    "ShortInlineBrTarget"
+  ],
+  "bgt.s": [
+    48,
+    "ShortInlineBrTarget"
+  ],
+  "ble.s": [
+    49,
+    "ShortInlineBrTarget"
+  ],
+  "blt.s": [
+    50,
+    "ShortInlineBrTarget"
+  ],
+  "bne.un.s": [
+    51,
+    "ShortInlineBrTarget"
+  ],
+  "bge.un.s": [
+    52,
+    "ShortInlineBrTarget"
+  ],
+  "bgt.un.s": [
+    53,
+    "ShortInlineBrTarget"
+  ],
+  "ble.un.s": [
+    54,
+    "ShortInlineBrTarget"
+  ],
+  "blt.un.s": [
+    55,
+    "ShortInlineBrTarget"
+  ],
+  "br": [
+    56,
+    "InlineBrTarget"
+  ],
+  "brfalse": [
+    57,
+    "InlineBrTarget"
+  ],
+  "brtrue": [
+    58,
+    "InlineBrTarget"
+  ],
+  "beq": [
+    59,
+    "InlineBrTarget"
+  ],
+  "bge": [
+    60,
+    "InlineBrTarget"
+  ],
+  "bgt": [
+    61,
+    "InlineBrTarget"
+  ],
+  "ble": [
+    62,
+    "InlineBrTarget"
+  ],
+  "blt": [
+    63,
+    "InlineBrTarget"
+  ],
+  "bne.un": [
+    64,
+    "InlineBrTarget"
+  ],
+  "bge.un": [
+    65,
+    "InlineBrTarget"
+  ],
+  "bgt.un": [
+    66,
+    "InlineBrTarget"
+  ],
+  "ble.un": [
+    67,
+    "InlineBrTarget"
+  ],
+  "blt.un": [
+    68,
+    "InlineBrTarget"
+  ],
+  "switch": [
+    69,
+    "InlineSwitch"
+  ],
+  "ldind.i1": [
+    70,
+    "InlineNone"
+  ],
+  "ldind.u1": [
+    71,
+    "InlineNone"
+  ],
+  "ldind.i2": [
+    72,
+    "InlineNone"
+  ],
+  "ldind.u2": [
+    73,
+    "InlineNone"
+  ],
+  "ldind.i4": [
+    74,
+    "InlineNone"
+  ],
+  "ldind.u4": [
+    75,
+    "InlineNone"
+  ],
+  "ldind.i8": [
+    76,
+    "InlineNone"
+  ],
+  "ldind.i": [
+    77,
+    "InlineNone"
+  ],
+  "ldind.r4": [
+    78,
+    "InlineNone"
+  ],
+  "ldind.r8": [
+    79,
+    "InlineNone"
+  ],
+  "ldind.ref": [
+    80,
+    "InlineNone"
+  ],
+  "stind.ref": [
+    81,
+    "InlineNone"
+  ],
+  "stind.i1": [
+    82,
+    "InlineNone"
+  ],
+  "stind.i2": [
+    83,
+    "InlineNone"
+  ],
+  "stind.i4": [
+    84,
+    "InlineNone"
+  ],
+  "stind.i8": [
+    85,
+    "InlineNone"
+  ],
+  "stind.r4": [
+    86,
+    "InlineNone"
+  ],
+  "stind.r8": [
+    87,
+    "InlineNone"
+  ],
+  "add": [
+    88,
+    "InlineNone"
+  ],
+  "sub": [
+    89,
+    "InlineNone"
+  ],
+  "mul": [
+    90,
+    "InlineNone"
+  ],
+  "div": [
+    91,
+    "InlineNone"
+  ],
+  "div.un": [
+    92,
+    "InlineNone"
+  ],
+  "rem": [
+    93,
+    "InlineNone"
+  ],
+  "rem.un": [
+    94,
+    "InlineNone"
+  ],
+  "and": [
+    95,
+    "InlineNone"
+  ],
+  "or": [
+    96,
+    "InlineNone"
+  ],
+  "xor": [
+    97,
+    "InlineNone"
+  ],
+  "shl": [
+    98,
+    "InlineNone"
+  ],
+  "shr": [
+    99,
+    "InlineNone"
+  ],
+  "shr.un": [
+    100,
+    "InlineNone"
+  ],
+  "neg": [
+    101,
+    "InlineNone"
+  ],
+  "not": [
+    102,
+    "InlineNone"
+  ],
+  "conv.i1": [
+    103,
+    "InlineNone"
+  ],
+  "conv.i2": [
+    104,
+    "InlineNone"
+  ],
+  "conv.i4": [
+    105,
+    "InlineNone"
+  ],
+  "conv.i8": [
+    106,
+    "InlineNone"
+  ],
+  "conv.r4": [
+    107,
+    "InlineNone"
+  ],
+  "conv.r8": [
+    108,
+    "InlineNone"
+  ],
+  "conv.u4": [
+    109,
+    "InlineNone"
+  ],
+  "conv.u8": [
+    110,
+    "InlineNone"
+  ],
+  "callvirt": [
+    111,
+    "InlineMethod"
+  ],
+  "cpobj": [
+    112,
+    "InlineType"
+  ],
+  "ldobj": [
+    113,
+    "InlineType"
+  ],
+  "ldstr": [
+    114,
+    "InlineString"
+  ],
+  "newobj": [
+    115,
+    "InlineMethod"
+  ],
+  "castclass": [
+    116,
+    "InlineType"
+  ],
+  "isinst": [
+    117,
+    "InlineType"
+  ],
+  "conv.r.un": [
+    118,
+    "InlineNone"
+  ],
+  "unbox": [
+    121,
+    "InlineType"
+  ],
+  "throw": [
+    122,
+    "InlineNone"
+  ],
+  "ldfld": [
+    123,
+    "InlineField"
+  ],
+  "ldflda": [
+    124,
+    "InlineField"
+  ],
+  "stfld": [
+    125,
+    "InlineField"
+  ],
+  "ldsfld": [
+    126,
+    "InlineField"
+  ],
+  "ldsflda": [
+    127,
+    "InlineField"
+  ],
+  "stsfld": [
+    128,
+    "InlineField"
+  ],
+  "stobj": [
+    129,
+    "InlineType"
+  ],
+  "conv.ovf.i1.un": [
+    130,
+    "InlineNone"
+  ],
+  "conv.ovf.i2.un": [
+    131,
+    "InlineNone"
+  ],
+  "conv.ovf.i4.un": [
+    132,
+    "InlineNone"
+  ],
+  "conv.ovf.i8.un": [
+    133,
+    "InlineNone"
+  ],
+  "conv.ovf.u1.un": [
+    134,
+    "InlineNone"
+  ],
+  "conv.ovf.u2.un": [
+    135,
+    "InlineNone"
+  ],
+  "conv.ovf.u4.un": [
+    136,
+    "InlineNone"
+  ],
+  "conv.ovf.u8.un": [
+    137,
+    "InlineNone"
+  ],
+  "conv.ovf.i.un": [
+    138,
+    "InlineNone"
+  ],
+  "conv.ovf.u.un": [
+    139,
+    "InlineNone"
+  ],
+  "box": [
+    140,
+    "InlineType"
+  ],
+  "newarr": [
+    141,
+    "InlineType"
+  ],
+  "ldlen": [
+    142,
+    "InlineNone"
+  ],
+  "ldelema": [
+    143,
+    "InlineType"
+  ],
+  "ldelem.i1": [
+    144,
+    "InlineNone"
+  ],
+  "ldelem.u1": [
+    145,
+    "InlineNone"
+  ],
+  "ldelem.i2": [
+    146,
+    "InlineNone"
+  ],
+  "ldelem.u2": [
+    147,
+    "InlineNone"
+  ],
+  "ldelem.i4": [
+    148,
+    "InlineNone"
+  ],
+  "ldelem.u4": [
+    149,
+    "InlineNone"
+  ],
+  "ldelem.i8": [
+    150,
+    "InlineNone"
+  ],
+  "ldelem.i": [
+    151,
+    "InlineNone"
+  ],
+  "ldelem.r4": [
+    152,
+    "InlineNone"
+  ],
+  "ldelem.r8": [
+    153,
+    "InlineNone"
+  ],
+  "ldelem.ref": [
+    154,
+    "InlineNone"
+  ],
+  "stelem.i": [
+    155,
+    "InlineNone"
+  ],
+  "stelem.i1": [
+    156,
+    "InlineNone"
+  ],
+  "stelem.i2": [
+    157,
+    "InlineNone"
+  ],
+  "stelem.i4": [
+    158,
+    "InlineNone"
+  ],
+  "stelem.i8": [
+    159,
+    "InlineNone"
+  ],
+  "stelem.r4": [
+    160,
+    "InlineNone"
+  ],
+  "stelem.r8": [
+    161,
+    "InlineNone"
+  ],
+  "stelem.ref": [
+    162,
+    "InlineNone"
+  ],
+  "ldelem": [
+    163,
+    "InlineType"
+  ],
+  "stelem": [
+    164,
+    "InlineType"
+  ],
+  "unbox.any": [
+    165,
+    "InlineType"
+  ],
+  "conv.ovf.i1": [
+    179,
+    "InlineNone"
+  ],
+  "conv.ovf.u1": [
+    180,
+    "InlineNone"
+  ],
+  "conv.ovf.i2": [
+    181,
+    "InlineNone"
+  ],
+  "conv.ovf.u2": [
+    182,
+    "InlineNone"
+  ],
+  "conv.ovf.i4": [
+    183,
+    "InlineNone"
+  ],
+  "conv.ovf.u4": [
+    184,
+    "InlineNone"
+  ],
+  "conv.ovf.i8": [
+    185,
+    "InlineNone"
+  ],
+  "conv.ovf.u8": [
+    186,
+    "InlineNone"
+  ],
+  "refanyval": [
+    194,
+    "InlineType"
+  ],
+  "ckfinite": [
+    195,
+    "InlineNone"
+  ],
+  "mkrefany": [
+    198,
+    "InlineType"
+  ],
+  "ldtoken": [
+    208,
+    "InlineTok"
+  ],
+  "conv.u2": [
+    209,
+    "InlineNone"
+  ],
+  "conv.u1": [
+    210,
+    "InlineNone"
+  ],
+  "conv.i": [
+    211,
+    "InlineNone"
+  ],
+  "conv.ovf.i": [
+    212,
+    "InlineNone"
+  ],
+  "conv.ovf.u": [
+    213,
+    "InlineNone"
+  ],
+  "add.ovf": [
+    214,
+    "InlineNone"
+  ],
+  "add.ovf.un": [
+    215,
+    "InlineNone"
+  ],
+  "mul.ovf": [
+    216,
+    "InlineNone"
+  ],
+  "mul.ovf.un": [
+    217,
+    "InlineNone"
+  ],
+  "sub.ovf": [
+    218,
+    "InlineNone"
+  ],
+  "sub.ovf.un": [
+    219,
+    "InlineNone"
+  ],
+  "endfinally": [
+    220,
+    "InlineNone"
+  ],
+  "leave": [
+    221,
+    "InlineBrTarget"
+  ],
+  "leave.s": [
+    222,
+    "ShortInlineBrTarget"
+  ],
+  "stind.i": [
+    223,
+    "InlineNone"
+  ],
+  "conv.u": [
+    224,
+    "InlineNone"
+  ],
+  "prefix7": [
+    248,
+    "InlineNone"
+  ],
+  "prefix6": [
+    249,
+    "InlineNone"
+  ],
+  "prefix5": [
+    250,
+    "InlineNone"
+  ],
+  "prefix4": [
+    251,
+    "InlineNone"
+  ],
+  "prefix3": [
+    252,
+    "InlineNone"
+  ],
+  "prefix2": [
+    253,
+    "InlineNone"
+  ],
+  "prefix1": [
+    254,
+    "InlineNone"
+  ],
+  "prefixref": [
+    255,
+    "InlineNone"
+  ],
+  "arglist": [
+    65024,
+    "InlineNone"
+  ],
+  "ceq": [
+    65025,
+    "InlineNone"
+  ],
+  "cgt": [
+    65026,
+    "InlineNone"
+  ],
+  "cgt.un": [
+    65027,
+    "InlineNone"
+  ],
+  "clt": [
+    65028,
+    "InlineNone"
+  ],
+  "clt.un": [
+    65029,
+    "InlineNone"
+  ],
+  "ldftn": [
+    65030,
+    "InlineMethod"
+  ],
+  "ldvirtftn": [
+    65031,
+    "InlineMethod"
+  ],
+  "ldarg": [
+    65033,
+    "InlineVar"
+  ],
+  "ldarga": [
+    65034,
+    "InlineVar"
+  ],
+  "starg": [
+    65035,
+    "InlineVar"
+  ],
+  "ldloc": [
+    65036,
+    "InlineVar"
+  ],
+  "ldloca": [
+    65037,
+    "InlineVar"
+  ],
+  "stloc": [
+    65038,
+    "InlineVar"
+  ],
+  "localloc": [
+    65039,
+    "InlineNone"
+  ],
+  "endfilter": [
+    65041,
+    "InlineNone"
+  ],
+  "unaligned.": [
+    65042,
+    "ShortInlineI"
+  ],
+  "volatile.": [
+    65043,
+    "InlineNone"
+  ],
+  "tail.": [
+    65044,
+    "InlineNone"
+  ],
+  "initobj": [
+    65045,
+    "InlineType"
+  ],
+  "constrained.": [
+    65046,
+    "InlineType"
+  ],
+  "cpblk": [
+    65047,
+    "InlineNone"
+  ],
+  "initblk": [
+    65048,
+    "InlineNone"
+  ],
+  "rethrow": [
+    65050,
+    "InlineNone"
+  ],
+  "sizeof": [
+    65052,
+    "InlineType"
+  ],
+  "refanytype": [
+    65053,
+    "InlineNone"
+  ],
+  "readonly.": [
+    65054,
+    "InlineNone"
+  ]
+}

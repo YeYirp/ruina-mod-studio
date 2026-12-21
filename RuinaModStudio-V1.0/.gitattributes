@@ -1,0 +1,13 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.dll -text
+*.pyd -text
+*.res -text
+*.ico -text
+/standard.txt -text
+/lite.txt -text
+/ruina-mod-art/** -text
+/exact/**/RuinaModStudio.*.json -text
+/src/RuinaModStudio/RuinaModStudio.* -text
+/src/RuinaModStudio/_AvaloniaResources -text
