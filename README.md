@@ -4,6 +4,12 @@
 
 **[下载精简版（约 43 MiB）](https://github.com/YeYirp/ruina-mod-studio/releases/download/V1.0/RuinaModStudio-V1.0-win-x64-lite-portable.zip)　·　[下载标准版（约 56 MiB）](https://github.com/YeYirp/ruina-mod-studio/releases/download/V1.0/RuinaModStudio-V1.0-win-x64-portable.zip)　·　[查看全部下载](https://github.com/YeYirp/ruina-mod-studio/releases/tag/V1.0)**
 
+## 《Library of Ruina》官方美术素材包（4585 张 PNG）
+
+**[下载官方美术素材包（约 1.45 GiB）](https://github.com/YeYirp/ruina-mod-studio/releases/download/official-art-2026-12-25/ruina-official-art-4585.zip)** · [查看素材包 Release](https://github.com/YeYirp/ruina-mod-studio/releases/tag/official-art-2026-12-25)
+
+从游戏本体 Unity 资源无损导出，按 `01_CardArt`（830 张卡图）、`02_CharacterPortraits`（3357 张角色立绘及分层部件）、`03_StoryBackgrounds`（398 张 1920×1080 剧情背景 / CG）分类，保留透明通道。ZIP 与 SHA-256 见 [downloads/SHA256SUMS.txt](downloads/SHA256SUMS.txt) 及 [downloads/official-art-manifest.json](downloads/official-art-manifest.json)。
+
 两版都适用于 Windows x64，选一个就够了。**第一次用，选精简版**就能跟完下面的教程。需要分析 C# 工程、查找引用或预览改名，再选标准版。
 
 下载后把整个 ZIP 解压到可写的文件夹，保留同目录的四个 DLL，双击 `RuinaModStudio.exe`。日常编辑可以离线进行，无需另装 .NET。

@@ -1,3 +1,4 @@
 972c54024cd71a9c032d254db31c370e0c81e5ed1fc8fa32473afa44428bb50b  ruina-mod-art-V1.0.zip
 c5115449900b91fc28a9e418a9ffee42a3dd5dbdbbee11099152cd66bf2467ef  RuinaModStudio-V1.0-win-x64-lite-portable.zip
 feee4bdf05f8655633b2b1556ee977b8ea0e46d461a5be455bb1babfa7ffc863  RuinaModStudio-V1.0-win-x64-portable.zip
+e4a97d938ee95cdc47f962393af99db22823320efd8caaffb50a06841128a8e4  ruina-official-art-4585.zip

@@ -1,0 +1,34 @@
+{
+  "name": "Library of Ruina 官方美术素材包",
+  "release": "https://github.com/YeYirp/ruina-mod-studio/releases/tag/official-art-2026-12-25",
+  "zip_filename": "ruina-official-art-4585.zip",
+  "zip_download_url": "https://github.com/YeYirp/ruina-mod-studio/releases/download/official-art-2026-12-25/ruina-official-art-4585.zip",
+  "zip_size_bytes": 1553218549,
+  "sha256": "e4a97d938ee95cdc47f962393af99db22823320efd8caaffb50a06841128a8e4",
+  "format": "PNG (lossless)",
+  "total_images": 4585,
+  "categories": [
+    {
+      "folder": "01_CardArt",
+      "description": "战斗卡图 / E.G.O 卡图",
+      "count": 830,
+      "resolution": "410x310",
+      "source": "StreamingAssets/AssetBundles/card_art.pres"
+    },
+    {
+      "folder": "02_CharacterPortraits",
+      "description": "角色立绘与分层部件（736 个角色资源包）",
+      "count": 3357,
+      "resolution": "512x512 ~ 2048x2048",
+      "source": "StreamingAssets/AssetBundles/char/*.pres"
+    },
+    {
+      "folder": "03_StoryBackgrounds",
+      "description": "剧情背景 / 过场 CG",
+      "count": 398,
+      "resolution": "1920x1080",
+      "source": "resources.assets / sharedassets1.assets / sharedassets2.assets"
+    }
+  ],
+  "extracted_from": "Library of Ruina (Unity 2019.3.15f1)"
+}
